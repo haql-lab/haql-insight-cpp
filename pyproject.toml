@@ -1,0 +1,32 @@
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "haql-insight-cpp"
+version = "0.2.0"
+description = "Pipeline data intelligence CLI — classification, encrypted vault, audit logging, egress monitoring and redaction (C++17)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "haql" }]
+keywords = ["data", "security", "pipeline", "cli", "cpp", "haql"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/haql-lab/haql-insight-cpp"
+Repository = "https://github.com/haql-lab/haql-insight-cpp"
+Issues = "https://github.com/haql-lab/haql-insight-cpp/issues"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+cmake.version = ">=3.20"
+cmake.build-type = "Release"
+wheel.packages = []

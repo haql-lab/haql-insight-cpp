@@ -5,6 +5,18 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+include(GNUInstallDirs)
+if(DEFINED SKBUILD_SCRIPTS_DIR)
+  set(HAQL_INSTALL_BINDIR "${SKBUILD_SCRIPTS_DIR}")
+else()
+  set(HAQL_INSTALL_BINDIR "${CMAKE_INSTALL_BINDIR}")
+endif()
+if(DEFINED SKBUILD_HEADERS_DIR)
+  set(HAQL_INSTALL_INCLUDEDIR "${SKBUILD_HEADERS_DIR}")
+else()
+  set(HAQL_INSTALL_INCLUDEDIR "${CMAKE_INSTALL_INCLUDEDIR}")
+endif()
+
 # ---------------------------------------------------------------------------
 # Header-only deps (bundled in vendor/)
 # ---------------------------------------------------------------------------
@@ -94,12 +106,15 @@ if(CURL_FOUND)
   target_link_libraries(haql-insight PRIVATE CURL::libcurl)
 endif()
 
+install(TARGETS haql-insight RUNTIME DESTINATION "${HAQL_INSTALL_BINDIR}")
+install(DIRECTORY include/ DESTINATION "${HAQL_INSTALL_INCLUDEDIR}")
+
 
 # ---------------------------------------------------------------------------
 # Tests (optional, disabled by default)
 # ---------------------------------------------------------------------------
 option(BUILD_TESTS "Build tests" OFF)
-if(BUILD_TESTS)
+if(BUILD_TESTS AND EXISTS "${CMAKE_SOURCE_DIR}/tests/CMakeLists.txt")
   enable_testing()
   add_subdirectory(tests)
 endif()

@@ -19,6 +19,10 @@
 
 ## Build
 
+```bash
+pip install haql-insight-cpp     # builds from source; requires OpenSSL dev headers
+```
+
 ### Dependencies
 
 - C++17 compatible compiler (GCC >= 9, Clang >= 10)
@@ -116,4 +120,4 @@ The classifier scans data for patterns including:
 
 ## License
 
-Proprietary. All rights reserved.
+MIT. See [LICENSE](LICENSE).
